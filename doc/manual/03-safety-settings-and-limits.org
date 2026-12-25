@@ -1,0 +1,86 @@
+#+title: Safety, settings and limits
+#+language: en
+
+* Safety, settings and limits
+
+What a page can and cannot reach while it is drawn, and what can be set.
+
+** Safety
+
+The browser runs in Tuatara's sandbox. In there:
+
+- there is no network, so nothing is fetched and nobody learns that you opened
+  the file;
+- your home directory is not there. The browser sees the system's programs and
+  fonts, a copy of the page, and with =C-u C-c v= the directory the page is in,
+  whose full path it can learn;
+- scripts are turned off in the browser's own preferences, in Ladybird by an
+  argument. WeasyPrint runs none;
+- the browser's profile, and everything else it writes, is kept in memory and
+  gone afterwards. Only the picture or PDF it draws is handed to Tuatara.
+
+Browsers of the Chromium family have a sandbox of their own that cannot start
+inside another. It is turned off, so Tuatara's sandbox is the only one. Firefox
+keeps the parts of its own that work there.
+
+With =C-u C-c v= one thing more can be reached: a program of yours that listens
+on a socket kept as a file in the page's directory. Files copied from elsewhere
+hold no such sockets.
+
+Without the sandbox nothing is drawn. ~M-x self-check~ says whether it works
+here, and which program draws HTML files.
+
+What is shown is how one browser draws the file, without scripts. Another
+browser, another width or a script can make the same file look different, and a
+page can hold text that is not shown at all. Read the file's text as well when
+that matters.
+
+** Settings
+
+Set them in the package's =:config= in your init file, after the package is
+loaded:
+
+#+begin_src lisp
+(load-package "html-view"
+              :source "https://github.com/Tuatara-Editor/tuatara-html-view"
+              :config
+              (setf *html-view-program* "chromium"))
+#+end_src
+
+#+table: settings *html-view-program* *html-view-width* *html-view-seconds*
+
+*** A program that is not installed
+
+=*html-view-program*= can be the path of a program outside the system's own
+directories, such as a browser unpacked in your home directory. An AppImage
+cannot run in the sandbox as it is, so unpack it first with
+=./NAME.AppImage --appimage-extract=, then name the program inside it:
+
+#+begin_src lisp
+(setf *html-view-program* "~/programs/ladybird/usr/bin/ladybird")
+#+end_src
+
+The program is shown its own directory, read only: the whole AppImage, or for
+any other program the directory it is in. Such a program is not updated with
+your system. An old browser has known holes, so fetch new versions yourself.
+
+** Limits
+
+- All that a browser starts may take 2 GB of memory together
+  (=*sandbox-total-memory*=, a setting of Tuatara's). That needs a system with
+  systemd. Without it no browser is run: WeasyPrint draws the page when it is
+  installed, and the line over the pages names the browsers passed over. Each
+  of WeasyPrint's processes may then take 2 GB, with no limit on them together.
+- A program that takes longer than a minute (=*html-view-seconds*=) is stopped.
+- An HTML file larger than 64 MB is not drawn. The addresses in it are counted
+  in its first 4 MB, which the line over the pages says of a larger file.
+- With =C-u C-c v= the file's name must end as HTML does, in =.html=, =.htm=,
+  =.xhtml=, =.xht= or =.shtml=, and its path must be UTF-8.
+- Firefox gives no picture of a page taller than about 32,000 pixels. Then its
+  first 30,000 are drawn, and the line over the pages says so. A page laid out
+  by the height of the window can look stretched when that happens.
+- Ladybird cuts a page at 16,384 pixels, and the line over the pages says so.
+- A page that sends the browser on to another address at once can give nothing
+  in Chromium, which is said.
+- Fonts installed in your home directory are not used.
+- Files on another machine (=/ssh:=) are not drawn.

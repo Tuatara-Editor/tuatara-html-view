@@ -1,0 +1,36 @@
+#+title: What html-view is
+#+language: en
+
+* What html-view is
+
+A package that shows an HTML file as it looks, drawn by a browser installed on
+your computer.
+
+Tuatara opens an HTML file as text. This package has the same file drawn and
+shows the result as pages, in the view Tuatara shows a PDF in. The browser runs
+in the background, shut in by Tuatara's sandbox. It has no network and runs no
+script.
+
+** The programs that draw
+
+Three families of programs are looked for, and the first one found draws the
+page, in this order:
+
+| Family | How the page is laid out | Text in the pages |
+|--------+--------------------------+-------------------|
+| Firefox | as in a window, 900 pixels wide | none: a picture |
+| Chromium | as when printed on paper | can be searched and copied |
+| WeasyPrint | by its styles for a screen, on paper | can be searched and copied |
+
+WeasyPrint is no browser. It draws newer styling wrongly or not at all, so take
+what it shows as a sketch of the page.
+
+A fourth, Ladybird, is used only when the setting names it (chapter 3). It lays
+a page out as in a window and gives a picture. It is alpha software: its makers
+promise nothing about its security yet.
+
+** What this manual covers
+
+- Chapter 2 shows a page, and the files beside it.
+- Chapter 3 says what the browser can reach, and lists the settings and limits.
+- Chapter 4 lists every command and setting.

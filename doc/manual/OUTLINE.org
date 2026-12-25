@@ -1,0 +1,9 @@
+#+title: html-view manual: chapters
+
+Each chapter covers one part of html-view, with its command, key and settings.
+The last chapter lists every command and setting, generated from the source.
+
+1. What html-view is
+2. Showing a page
+3. Safety, settings and limits
+4. Every command and setting
