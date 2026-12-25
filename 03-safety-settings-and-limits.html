@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src  'self'; img-src 'self' file:; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Safety, settings and limits &ndash; html-view Manual</title>
+<link rel="icon" href="tuatara.png">
+<link rel="stylesheet" href="manual.css">
+<script src="manual.js" defer></script>
+</head>
+<body>
+<div class="site">
+<nav class="toc" id="contents" aria-label="Contents">
+<strong>html-view Manual</strong>
+<small>for Tuatara 0.90.76 and later</small>
+<p class="tools"><a href="all.html">All on one page</a>
+<button type="button" class="theme" hidden>Dark</button></p>
+<input type="search" placeholder="Search the manual" aria-label="Search the manual">
+<ol class="chapters"><li id="nav-index"><a href="index.html">0 Contents</a></li><li id="nav-01-what-html-view-is"><a href="01-what-html-view-is.html">1 What html-view is</a><ol><li><a href="01-what-html-view-is.html#the-programs-that-draw">1.1 The programs that draw</a></li><li><a href="01-what-html-view-is.html#what-this-manual-covers">1.2 What this manual covers</a></li></ol></li><li id="nav-02-showing-a-page"><a href="02-showing-a-page.html">2 Showing a page</a><ol><li><a href="02-showing-a-page.html#the-line-over-the-pages">2.1 The line over the pages</a></li><li><a href="02-showing-a-page.html#the-files-beside-a-page">2.2 The files beside a page</a></li><li><a href="02-showing-a-page.html#a-file-changed-since-it-was-drawn">2.3 A file changed since it was drawn</a></li></ol></li><li id="nav-03-safety-settings-and-limits" class="here"><a class="here" href="03-safety-settings-and-limits.html">3 Safety, settings and limits</a><ol><li><a href="03-safety-settings-and-limits.html#safety">3.1 Safety</a></li><li><a href="03-safety-settings-and-limits.html#settings">3.2 Settings</a><ol><li><a href="03-safety-settings-and-limits.html#a-program-that-is-not-installed">3.2.1 A program that is not installed</a></li></ol></li><li><a href="03-safety-settings-and-limits.html#limits">3.3 Limits</a></li></ol></li><li id="nav-04-every-command-and-setting"><a href="04-every-command-and-setting.html">4 Every command and setting</a><ol><li><a href="04-every-command-and-setting.html#every-command">4.1 Every command</a></li><li><a href="04-every-command-and-setting.html#every-setting">4.2 Every setting</a></li></ol></li></ol>
+</nav>
+<main>
+<article>
+<div class="node"><span>Previous: <a href="02-showing-a-page.html">Showing a page</a></span><span>Next: <a href="04-every-command-and-setting.html">Every command and setting</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+<h1 id="safety-settings-and-limits">Safety, settings and limits</h1>
+<p class="lead">What a page can and cannot reach while it is drawn, and what can be set.</p>
+<h2 id="safety"><span class="num">3.1</span> Safety</h2>
+<p>The browser runs in Tuatara's sandbox. In there:</p>
+<ul>
+<li>there is no network, so nothing is fetched and nobody learns that you opened
+  the file;</li>
+<li>your home directory is not there. The browser sees the system's programs and
+  fonts, a copy of the page, and with <code>C-u C-c v</code> the directory the page is in,
+  whose full path it can learn;</li>
+<li>scripts are turned off in the browser's own preferences, in Ladybird by an
+  argument. WeasyPrint runs none;</li>
+<li>the browser's profile, and everything else it writes, is kept in memory and
+  gone afterwards. Only the picture or PDF it draws is handed to Tuatara.</li>
+</ul>
+<p>Browsers of the Chromium family have a sandbox of their own that cannot start
+inside another. It is turned off, so Tuatara's sandbox is the only one. Firefox
+keeps the parts of its own that work there.</p>
+<p>With <code>C-u C-c v</code> one thing more can be reached: a program of yours that listens
+on a socket kept as a file in the page's directory. Files copied from elsewhere
+hold no such sockets.</p>
+<p>Without the sandbox nothing is drawn. <kbd>M-x self-check</kbd> says whether it works
+here, and which program draws HTML files.</p>
+<p>What is shown is how one browser draws the file, without scripts. Another
+browser, another width or a script can make the same file look different, and a
+page can hold text that is not shown at all. Read the file's text as well when
+that matters.</p>
+<h2 id="settings"><span class="num">3.2</span> Settings</h2>
+<p>Set them in the package's <code>:config</code> in your init file, after the package is
+loaded:</p>
+<pre class="ex"><code class="language-lisp">(load-package &quot;html-view&quot;
+              :source &quot;https://github.com/Tuatara-Editor/tuatara-html-view&quot;
+              :config
+              (setf *html-view-program* &quot;chromium&quot;))
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Setting</th><th>Default</th><th>Values</th><th>What it changes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>*html-view-program*</code></td><td><code>nil</code></td><td>nil, or text</td><td>The program M-x html-view has HTML files drawn by.</td></tr>
+<tr><td><code>*html-view-width*</code></td><td><code>900</code></td><td>a whole number from 320 to 1920</td><td>How wide the window is, in pixels, that a browser of the Firefox family, or Ladybird, lays a page out for.</td></tr>
+<tr><td><code>*html-view-seconds*</code></td><td><code>60</code></td><td>a whole number, 1 or more</td><td>The seconds a program drawing an HTML file may run before it is ended.</td></tr>
+</tbody></table></div>
+<h3 id="a-program-that-is-not-installed"><span class="num">3.2.1</span> A program that is not installed</h3>
+<p><code>*html-view-program*</code> can be the path of a program outside the system's own
+directories, such as a browser unpacked in your home directory. An AppImage
+cannot run in the sandbox as it is, so unpack it first with
+<code>./NAME.AppImage --appimage-extract</code>, then name the program inside it:</p>
+<pre class="ex"><code class="language-lisp">(setf *html-view-program* &quot;~/programs/ladybird/usr/bin/ladybird&quot;)
+</code></pre>
+<p>The program is shown its own directory, read only: the whole AppImage, or for
+any other program the directory it is in. Such a program is not updated with
+your system. An old browser has known holes, so fetch new versions yourself.</p>
+<h2 id="limits"><span class="num">3.3</span> Limits</h2>
+<ul>
+<li>All that a browser starts may take 2 GB of memory together
+  (<code>*sandbox-total-memory*</code>, a setting of Tuatara's). That needs a system with
+  systemd. Without it no browser is run: WeasyPrint draws the page when it is
+  installed, and the line over the pages names the browsers passed over. Each
+  of WeasyPrint's processes may then take 2 GB, with no limit on them together.</li>
+<li>A program that takes longer than a minute (<code>*html-view-seconds*</code>) is stopped.</li>
+<li>An HTML file larger than 64 MB is not drawn. The addresses in it are counted
+  in its first 4 MB, which the line over the pages says of a larger file.</li>
+<li>With <code>C-u C-c v</code> the file's name must end as HTML does, in <code>.html</code>, <code>.htm</code>,
+  <code>.xhtml</code>, <code>.xht</code> or <code>.shtml</code>, and its path must be UTF-8.</li>
+<li>Firefox gives no picture of a page taller than about 32,000 pixels. Then its
+  first 30,000 are drawn, and the line over the pages says so. A page laid out
+  by the height of the window can look stretched when that happens.</li>
+<li>Ladybird cuts a page at 16,384 pixels, and the line over the pages says so.</li>
+<li>A page that sends the browser on to another address at once can give nothing
+  in Chromium, which is said.</li>
+<li>Fonts installed in your home directory are not used.</li>
+<li>Files on another machine (<code>/ssh:</code>) are not drawn.</li>
+</ul>
+<div class="node end"><span>Previous: <a href="02-showing-a-page.html">Showing a page</a></span><span>Next: <a href="04-every-command-and-setting.html">Every command and setting</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+</article>
+</main>
+</div>
+</body>
+</html>

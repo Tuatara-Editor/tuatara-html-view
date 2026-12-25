@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src  'self'; img-src 'self' file:; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Showing a page &ndash; html-view Manual</title>
+<link rel="icon" href="tuatara.png">
+<link rel="stylesheet" href="manual.css">
+<script src="manual.js" defer></script>
+</head>
+<body>
+<div class="site">
+<nav class="toc" id="contents" aria-label="Contents">
+<strong>html-view Manual</strong>
+<small>for Tuatara 0.90.76 and later</small>
+<p class="tools"><a href="all.html">All on one page</a>
+<button type="button" class="theme" hidden>Dark</button></p>
+<input type="search" placeholder="Search the manual" aria-label="Search the manual">
+<ol class="chapters"><li id="nav-index"><a href="index.html">0 Contents</a></li><li id="nav-01-what-html-view-is"><a href="01-what-html-view-is.html">1 What html-view is</a><ol><li><a href="01-what-html-view-is.html#the-programs-that-draw">1.1 The programs that draw</a></li><li><a href="01-what-html-view-is.html#what-this-manual-covers">1.2 What this manual covers</a></li></ol></li><li id="nav-02-showing-a-page" class="here"><a class="here" href="02-showing-a-page.html">2 Showing a page</a><ol><li><a href="02-showing-a-page.html#the-line-over-the-pages">2.1 The line over the pages</a></li><li><a href="02-showing-a-page.html#the-files-beside-a-page">2.2 The files beside a page</a></li><li><a href="02-showing-a-page.html#a-file-changed-since-it-was-drawn">2.3 A file changed since it was drawn</a></li></ol></li><li id="nav-03-safety-settings-and-limits"><a href="03-safety-settings-and-limits.html">3 Safety, settings and limits</a><ol><li><a href="03-safety-settings-and-limits.html#safety">3.1 Safety</a></li><li><a href="03-safety-settings-and-limits.html#settings">3.2 Settings</a><ol><li><a href="03-safety-settings-and-limits.html#a-program-that-is-not-installed">3.2.1 A program that is not installed</a></li></ol></li><li><a href="03-safety-settings-and-limits.html#limits">3.3 Limits</a></li></ol></li><li id="nav-04-every-command-and-setting"><a href="04-every-command-and-setting.html">4 Every command and setting</a><ol><li><a href="04-every-command-and-setting.html#every-command">4.1 Every command</a></li><li><a href="04-every-command-and-setting.html#every-setting">4.2 Every setting</a></li></ol></li></ol>
+</nav>
+<main>
+<article>
+<div class="node"><span>Previous: <a href="01-what-html-view-is.html">What html-view is</a></span><span>Next: <a href="03-safety-settings-and-limits.html">Safety, settings and limits</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+<h1 id="showing-a-page">Showing a page</h1>
+<p class="lead">One key goes from an HTML file to its pages and back.</p>
+<p>Open the file and press <code>C-c v</code>, or run <code>M-x html-view</code>. The file is drawn as it
+was last saved. When it is drawn, its pages take the place of its text. Press
+<code>C-c v</code> there to come back; <code>T</code> does the same. A drawing under way is listed by
+<code>C-x j</code>, where <code>d</code> marks it and <code>x</code> stops what is marked.</p>
+<p>A file opened safely, as one in a directory you do not trust is, has no key for
+it: run <code>M-x html-view</code>. It is drawn the same way.</p>
+<p>The pages are moved through as those of a PDF: <code>l</code> and <code>h</code> turn them, <code>+</code> and
+<code>-</code> change their size. Tuatara's manual, chapter 16, has all the keys. A page
+drawn by Firefox is one picture, cut into pages where it happens to fall, so a
+line of text can be cut in two.</p>
+<h2 id="the-line-over-the-pages"><span class="num">2.1</span> The line over the pages</h2>
+<p>The line over the pages says which program drew the file, with its version, and
+what was left out:</p>
+<pre class="ex">HTML drawn by Mozilla Firefox 162.0: scripts off, nothing fetched, 3 internet
+addresses seen in it, 2 files beside it left out (C-u C-c v shows them)
+</pre>
+<p>The numbers count the addresses found in the file for pictures, styles and the
+like. Take them as a hint, never as proof: a page can name an address in ways
+that are not found, a style sheet or a script can name more, and one in a
+comment is counted. That nothing is fetched holds whatever the numbers say.</p>
+<h2 id="the-files-beside-a-page"><span class="num">2.2</span> The files beside a page</h2>
+<p>A page often takes its pictures and styles from files beside it. They are left
+out at first. Press <code>C-u C-c v</code>, in the file or in its pages, to have it drawn
+again with them. The browser can then read everything in the directory the file
+is in, and in the directories within it, but can change no file there. For a
+link to a file, that is the directory the file itself is in. A page
+directly in your home directory or in <code>/tmp</code> is refused: move it to a directory
+of its own first.</p>
+<h2 id="a-file-changed-since-it-was-drawn"><span class="num">2.3</span> A file changed since it was drawn</h2>
+<p>The pages are those of the file as it was when it was drawn. After changing and
+saving the file, go back to its text and press <code>C-c v</code> to draw it again.</p>
+<div class="node end"><span>Previous: <a href="01-what-html-view-is.html">What html-view is</a></span><span>Next: <a href="03-safety-settings-and-limits.html">Safety, settings and limits</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+</article>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src  'self'; img-src 'self' file:; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Every command and setting &ndash; html-view Manual</title>
+<link rel="icon" href="tuatara.png">
+<link rel="stylesheet" href="manual.css">
+<script src="manual.js" defer></script>
+</head>
+<body>
+<div class="site">
+<nav class="toc" id="contents" aria-label="Contents">
+<strong>html-view Manual</strong>
+<small>for Tuatara 0.90.76 and later</small>
+<p class="tools"><a href="all.html">All on one page</a>
+<button type="button" class="theme" hidden>Dark</button></p>
+<input type="search" placeholder="Search the manual" aria-label="Search the manual">
+<ol class="chapters"><li id="nav-index"><a href="index.html">0 Contents</a></li><li id="nav-01-what-html-view-is"><a href="01-what-html-view-is.html">1 What html-view is</a><ol><li><a href="01-what-html-view-is.html#the-programs-that-draw">1.1 The programs that draw</a></li><li><a href="01-what-html-view-is.html#what-this-manual-covers">1.2 What this manual covers</a></li></ol></li><li id="nav-02-showing-a-page"><a href="02-showing-a-page.html">2 Showing a page</a><ol><li><a href="02-showing-a-page.html#the-line-over-the-pages">2.1 The line over the pages</a></li><li><a href="02-showing-a-page.html#the-files-beside-a-page">2.2 The files beside a page</a></li><li><a href="02-showing-a-page.html#a-file-changed-since-it-was-drawn">2.3 A file changed since it was drawn</a></li></ol></li><li id="nav-03-safety-settings-and-limits"><a href="03-safety-settings-and-limits.html">3 Safety, settings and limits</a><ol><li><a href="03-safety-settings-and-limits.html#safety">3.1 Safety</a></li><li><a href="03-safety-settings-and-limits.html#settings">3.2 Settings</a><ol><li><a href="03-safety-settings-and-limits.html#a-program-that-is-not-installed">3.2.1 A program that is not installed</a></li></ol></li><li><a href="03-safety-settings-and-limits.html#limits">3.3 Limits</a></li></ol></li><li id="nav-04-every-command-and-setting" class="here"><a class="here" href="04-every-command-and-setting.html">4 Every command and setting</a><ol><li><a href="04-every-command-and-setting.html#every-command">4.1 Every command</a></li><li><a href="04-every-command-and-setting.html#every-setting">4.2 Every setting</a></li></ol></li></ol>
+</nav>
+<main>
+<article>
+<div class="node"><span>Previous: <a href="03-safety-settings-and-limits.html">Safety, settings and limits</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+<h1 id="every-command-and-setting">Every command and setting</h1>
+<p class="lead">Each command and setting of html-view, to look one up by name.</p>
+<p>The tables are made from the program each time this manual is made, so they
+never list a command or setting that html-view does not have. The first table
+has four columns. The first two are keys: the modal keys, which work only with
+modal editing on, and the non-modal keys, which work with it off too. A command
+with no key says <kbd>M-x</kbd> and its name in the second column, because you can only
+run it by its name. The third column is the name of the command and the fourth
+says what it does.</p>
+<p>To run a command by its name, press <kbd>M-x</kbd>, type a few letters of the name and
+press <kbd>RET</kbd>. To find a command from within the editor, press <kbd>C-h f</kbd>. To find
+the command that a key runs, press <kbd>C-h k</kbd> and then the key. The editor's own
+settings and commands are in chapters 21 and 22 of its manual.</p>
+<h2 id="every-command"><span class="num">4.1</span> Every command</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Modal</th><th>Non-modal</th><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td>none</td><td><kbd>C-c v</kbd></td><td><code>html-view</code></td><td>Show the HTML file at hand as it looks, as pages, and there come back to its text.</td></tr>
+</tbody></table></div>
+<h2 id="every-setting"><span class="num">4.2</span> Every setting</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Setting</th><th>Default</th><th>Values</th><th>What it changes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>*html-view-program*</code></td><td><code>nil</code></td><td>nil, or text</td><td>The program M-x html-view has HTML files drawn by.</td></tr>
+<tr><td><code>*html-view-seconds*</code></td><td><code>60</code></td><td>a whole number, 1 or more</td><td>The seconds a program drawing an HTML file may run before it is ended.</td></tr>
+<tr><td><code>*html-view-width*</code></td><td><code>900</code></td><td>a whole number from 320 to 1920</td><td>How wide the window is, in pixels, that a browser of the Firefox family, or Ladybird, lays a page out for.</td></tr>
+</tbody></table></div>
+<div class="node end"><span>Previous: <a href="03-safety-settings-and-limits.html">Safety, settings and limits</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+</article>
+</main>
+</div>
+</body>
+</html>

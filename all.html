@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src  'self'; img-src 'self' file:; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>html-view Manual, all chapters</title>
+<link rel="icon" href="tuatara.png">
+<link rel="stylesheet" href="manual.css">
+<script src="manual.js" defer></script>
+</head>
+<body>
+<div class="site">
+<nav class="toc" id="contents" aria-label="Contents">
+<strong>html-view Manual</strong>
+<small>for Tuatara 0.90.76 and later</small>
+<p class="tools"><a href="index.html">By chapter</a>
+<button type="button" class="theme" hidden>Dark</button></p>
+<input type="search" placeholder="Search the manual" aria-label="Search the manual">
+<ol class="chapters"><li id="nav-index"><a href="index.html">0 Contents</a></li><li id="nav-01-what-html-view-is"><a href="#01-what-html-view-is">1 What html-view is</a><ol><li><a href="#01-what-html-view-is--the-programs-that-draw">1.1 The programs that draw</a></li><li><a href="#01-what-html-view-is--what-this-manual-covers">1.2 What this manual covers</a></li></ol></li><li id="nav-02-showing-a-page"><a href="#02-showing-a-page">2 Showing a page</a><ol><li><a href="#02-showing-a-page--the-line-over-the-pages">2.1 The line over the pages</a></li><li><a href="#02-showing-a-page--the-files-beside-a-page">2.2 The files beside a page</a></li><li><a href="#02-showing-a-page--a-file-changed-since-it-was-drawn">2.3 A file changed since it was drawn</a></li></ol></li><li id="nav-03-safety-settings-and-limits"><a href="#03-safety-settings-and-limits">3 Safety, settings and limits</a><ol><li><a href="#03-safety-settings-and-limits--safety">3.1 Safety</a></li><li><a href="#03-safety-settings-and-limits--settings">3.2 Settings</a><ol><li><a href="#03-safety-settings-and-limits--a-program-that-is-not-installed">3.2.1 A program that is not installed</a></li></ol></li><li><a href="#03-safety-settings-and-limits--limits">3.3 Limits</a></li></ol></li><li id="nav-04-every-command-and-setting"><a href="#04-every-command-and-setting">4 Every command and setting</a><ol><li><a href="#04-every-command-and-setting--every-command">4.1 Every command</a></li><li><a href="#04-every-command-and-setting--every-setting">4.2 Every setting</a></li></ol></li></ol>
+</nav>
+<main>
+<article>
+<h1>html-view Manual</h1>
+<p class="lead">for Tuatara 0.90.76 and later, every chapter on one page</p>
+<p>This manual is written with modal editing on, first and foremost. Where a command also has a key that works with modal editing off, it is given as well, as the non-modal key.</p>
+<section class="chapter" id="01-what-html-view-is">
+<h1 id="01-what-html-view-is--what-html-view-is">What html-view is</h1>
+<p class="lead">A package that shows an HTML file as it looks, drawn by a browser installed on
+your computer.</p>
+<p>Tuatara opens an HTML file as text. This package has the same file drawn and
+shows the result as pages, in the view Tuatara shows a PDF in. The browser runs
+in the background, shut in by Tuatara's sandbox. It has no network and runs no
+script.</p>
+<h2 id="01-what-html-view-is--the-programs-that-draw"><span class="num">1.1</span> The programs that draw</h2>
+<p>Three families of programs are looked for, and the first one found draws the
+page, in this order:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Family</th><th>How the page is laid out</th><th>Text in the pages</th></tr>
+</thead>
+<tbody>
+<tr><td>Firefox</td><td>as in a window, 900 pixels wide</td><td>none: a picture</td></tr>
+<tr><td>Chromium</td><td>as when printed on paper</td><td>can be searched and copied</td></tr>
+<tr><td>WeasyPrint</td><td>by its styles for a screen, on paper</td><td>can be searched and copied</td></tr>
+</tbody></table></div>
+<p>WeasyPrint is no browser. It draws newer styling wrongly or not at all, so take
+what it shows as a sketch of the page.</p>
+<p>A fourth, Ladybird, is used only when the setting names it (chapter 3). It lays
+a page out as in a window and gives a picture. It is alpha software: its makers
+promise nothing about its security yet.</p>
+<h2 id="01-what-html-view-is--what-this-manual-covers"><span class="num">1.2</span> What this manual covers</h2>
+<ul>
+<li>Chapter 2 shows a page, and the files beside it.</li>
+<li>Chapter 3 says what the browser can reach, and lists the settings and limits.</li>
+<li>Chapter 4 lists every command and setting.</li>
+</ul>
+</section>
+<section class="chapter" id="02-showing-a-page">
+<h1 id="02-showing-a-page--showing-a-page">Showing a page</h1>
+<p class="lead">One key goes from an HTML file to its pages and back.</p>
+<p>Open the file and press <code>C-c v</code>, or run <code>M-x html-view</code>. The file is drawn as it
+was last saved. When it is drawn, its pages take the place of its text. Press
+<code>C-c v</code> there to come back; <code>T</code> does the same. A drawing under way is listed by
+<code>C-x j</code>, where <code>d</code> marks it and <code>x</code> stops what is marked.</p>
+<p>A file opened safely, as one in a directory you do not trust is, has no key for
+it: run <code>M-x html-view</code>. It is drawn the same way.</p>
+<p>The pages are moved through as those of a PDF: <code>l</code> and <code>h</code> turn them, <code>+</code> and
+<code>-</code> change their size. Tuatara's manual, chapter 16, has all the keys. A page
+drawn by Firefox is one picture, cut into pages where it happens to fall, so a
+line of text can be cut in two.</p>
+<h2 id="02-showing-a-page--the-line-over-the-pages"><span class="num">2.1</span> The line over the pages</h2>
+<p>The line over the pages says which program drew the file, with its version, and
+what was left out:</p>
+<pre class="ex">HTML drawn by Mozilla Firefox 162.0: scripts off, nothing fetched, 3 internet
+addresses seen in it, 2 files beside it left out (C-u C-c v shows them)
+</pre>
+<p>The numbers count the addresses found in the file for pictures, styles and the
+like. Take them as a hint, never as proof: a page can name an address in ways
+that are not found, a style sheet or a script can name more, and one in a
+comment is counted. That nothing is fetched holds whatever the numbers say.</p>
+<h2 id="02-showing-a-page--the-files-beside-a-page"><span class="num">2.2</span> The files beside a page</h2>
+<p>A page often takes its pictures and styles from files beside it. They are left
+out at first. Press <code>C-u C-c v</code>, in the file or in its pages, to have it drawn
+again with them. The browser can then read everything in the directory the file
+is in, and in the directories within it, but can change no file there. For a
+link to a file, that is the directory the file itself is in. A page
+directly in your home directory or in <code>/tmp</code> is refused: move it to a directory
+of its own first.</p>
+<h2 id="02-showing-a-page--a-file-changed-since-it-was-drawn"><span class="num">2.3</span> A file changed since it was drawn</h2>
+<p>The pages are those of the file as it was when it was drawn. After changing and
+saving the file, go back to its text and press <code>C-c v</code> to draw it again.</p>
+</section>
+<section class="chapter" id="03-safety-settings-and-limits">
+<h1 id="03-safety-settings-and-limits--safety-settings-and-limits">Safety, settings and limits</h1>
+<p class="lead">What a page can and cannot reach while it is drawn, and what can be set.</p>
+<h2 id="03-safety-settings-and-limits--safety"><span class="num">3.1</span> Safety</h2>
+<p>The browser runs in Tuatara's sandbox. In there:</p>
+<ul>
+<li>there is no network, so nothing is fetched and nobody learns that you opened
+  the file;</li>
+<li>your home directory is not there. The browser sees the system's programs and
+  fonts, a copy of the page, and with <code>C-u C-c v</code> the directory the page is in,
+  whose full path it can learn;</li>
+<li>scripts are turned off in the browser's own preferences, in Ladybird by an
+  argument. WeasyPrint runs none;</li>
+<li>the browser's profile, and everything else it writes, is kept in memory and
+  gone afterwards. Only the picture or PDF it draws is handed to Tuatara.</li>
+</ul>
+<p>Browsers of the Chromium family have a sandbox of their own that cannot start
+inside another. It is turned off, so Tuatara's sandbox is the only one. Firefox
+keeps the parts of its own that work there.</p>
+<p>With <code>C-u C-c v</code> one thing more can be reached: a program of yours that listens
+on a socket kept as a file in the page's directory. Files copied from elsewhere
+hold no such sockets.</p>
+<p>Without the sandbox nothing is drawn. <kbd>M-x self-check</kbd> says whether it works
+here, and which program draws HTML files.</p>
+<p>What is shown is how one browser draws the file, without scripts. Another
+browser, another width or a script can make the same file look different, and a
+page can hold text that is not shown at all. Read the file's text as well when
+that matters.</p>
+<h2 id="03-safety-settings-and-limits--settings"><span class="num">3.2</span> Settings</h2>
+<p>Set them in the package's <code>:config</code> in your init file, after the package is
+loaded:</p>
+<pre class="ex"><code class="language-lisp">(load-package &quot;html-view&quot;
+              :source &quot;https://github.com/Tuatara-Editor/tuatara-html-view&quot;
+              :config
+              (setf *html-view-program* &quot;chromium&quot;))
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Setting</th><th>Default</th><th>Values</th><th>What it changes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>*html-view-program*</code></td><td><code>nil</code></td><td>nil, or text</td><td>The program M-x html-view has HTML files drawn by.</td></tr>
+<tr><td><code>*html-view-width*</code></td><td><code>900</code></td><td>a whole number from 320 to 1920</td><td>How wide the window is, in pixels, that a browser of the Firefox family, or Ladybird, lays a page out for.</td></tr>
+<tr><td><code>*html-view-seconds*</code></td><td><code>60</code></td><td>a whole number, 1 or more</td><td>The seconds a program drawing an HTML file may run before it is ended.</td></tr>
+</tbody></table></div>
+<h3 id="03-safety-settings-and-limits--a-program-that-is-not-installed"><span class="num">3.2.1</span> A program that is not installed</h3>
+<p><code>*html-view-program*</code> can be the path of a program outside the system's own
+directories, such as a browser unpacked in your home directory. An AppImage
+cannot run in the sandbox as it is, so unpack it first with
+<code>./NAME.AppImage --appimage-extract</code>, then name the program inside it:</p>
+<pre class="ex"><code class="language-lisp">(setf *html-view-program* &quot;~/programs/ladybird/usr/bin/ladybird&quot;)
+</code></pre>
+<p>The program is shown its own directory, read only: the whole AppImage, or for
+any other program the directory it is in. Such a program is not updated with
+your system. An old browser has known holes, so fetch new versions yourself.</p>
+<h2 id="03-safety-settings-and-limits--limits"><span class="num">3.3</span> Limits</h2>
+<ul>
+<li>All that a browser starts may take 2 GB of memory together
+  (<code>*sandbox-total-memory*</code>, a setting of Tuatara's). That needs a system with
+  systemd. Without it no browser is run: WeasyPrint draws the page when it is
+  installed, and the line over the pages names the browsers passed over. Each
+  of WeasyPrint's processes may then take 2 GB, with no limit on them together.</li>
+<li>A program that takes longer than a minute (<code>*html-view-seconds*</code>) is stopped.</li>
+<li>An HTML file larger than 64 MB is not drawn. The addresses in it are counted
+  in its first 4 MB, which the line over the pages says of a larger file.</li>
+<li>With <code>C-u C-c v</code> the file's name must end as HTML does, in <code>.html</code>, <code>.htm</code>,
+  <code>.xhtml</code>, <code>.xht</code> or <code>.shtml</code>, and its path must be UTF-8.</li>
+<li>Firefox gives no picture of a page taller than about 32,000 pixels. Then its
+  first 30,000 are drawn, and the line over the pages says so. A page laid out
+  by the height of the window can look stretched when that happens.</li>
+<li>Ladybird cuts a page at 16,384 pixels, and the line over the pages says so.</li>
+<li>A page that sends the browser on to another address at once can give nothing
+  in Chromium, which is said.</li>
+<li>Fonts installed in your home directory are not used.</li>
+<li>Files on another machine (<code>/ssh:</code>) are not drawn.</li>
+</ul>
+</section>
+<section class="chapter" id="04-every-command-and-setting">
+<h1 id="04-every-command-and-setting--every-command-and-setting">Every command and setting</h1>
+<p class="lead">Each command and setting of html-view, to look one up by name.</p>
+<p>The tables are made from the program each time this manual is made, so they
+never list a command or setting that html-view does not have. The first table
+has four columns. The first two are keys: the modal keys, which work only with
+modal editing on, and the non-modal keys, which work with it off too. A command
+with no key says <kbd>M-x</kbd> and its name in the second column, because you can only
+run it by its name. The third column is the name of the command and the fourth
+says what it does.</p>
+<p>To run a command by its name, press <kbd>M-x</kbd>, type a few letters of the name and
+press <kbd>RET</kbd>. To find a command from within the editor, press <kbd>C-h f</kbd>. To find
+the command that a key runs, press <kbd>C-h k</kbd> and then the key. The editor's own
+settings and commands are in chapters 21 and 22 of its manual.</p>
+<h2 id="04-every-command-and-setting--every-command"><span class="num">4.1</span> Every command</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Modal</th><th>Non-modal</th><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td>none</td><td><kbd>C-c v</kbd></td><td><code>html-view</code></td><td>Show the HTML file at hand as it looks, as pages, and there come back to its text.</td></tr>
+</tbody></table></div>
+<h2 id="04-every-command-and-setting--every-setting"><span class="num">4.2</span> Every setting</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Setting</th><th>Default</th><th>Values</th><th>What it changes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>*html-view-program*</code></td><td><code>nil</code></td><td>nil, or text</td><td>The program M-x html-view has HTML files drawn by.</td></tr>
+<tr><td><code>*html-view-seconds*</code></td><td><code>60</code></td><td>a whole number, 1 or more</td><td>The seconds a program drawing an HTML file may run before it is ended.</td></tr>
+<tr><td><code>*html-view-width*</code></td><td><code>900</code></td><td>a whole number from 320 to 1920</td><td>How wide the window is, in pixels, that a browser of the Firefox family, or Ladybird, lays a page out for.</td></tr>
+</tbody></table></div>
+</section>
+</article>
+</main>
+</div>
+</body>
+</html>

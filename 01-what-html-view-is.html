@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src  'self'; img-src 'self' file:; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What html-view is &ndash; html-view Manual</title>
+<link rel="icon" href="tuatara.png">
+<link rel="stylesheet" href="manual.css">
+<script src="manual.js" defer></script>
+</head>
+<body>
+<div class="site">
+<nav class="toc" id="contents" aria-label="Contents">
+<strong>html-view Manual</strong>
+<small>for Tuatara 0.90.76 and later</small>
+<p class="tools"><a href="all.html">All on one page</a>
+<button type="button" class="theme" hidden>Dark</button></p>
+<input type="search" placeholder="Search the manual" aria-label="Search the manual">
+<ol class="chapters"><li id="nav-index"><a href="index.html">0 Contents</a></li><li id="nav-01-what-html-view-is" class="here"><a class="here" href="01-what-html-view-is.html">1 What html-view is</a><ol><li><a href="01-what-html-view-is.html#the-programs-that-draw">1.1 The programs that draw</a></li><li><a href="01-what-html-view-is.html#what-this-manual-covers">1.2 What this manual covers</a></li></ol></li><li id="nav-02-showing-a-page"><a href="02-showing-a-page.html">2 Showing a page</a><ol><li><a href="02-showing-a-page.html#the-line-over-the-pages">2.1 The line over the pages</a></li><li><a href="02-showing-a-page.html#the-files-beside-a-page">2.2 The files beside a page</a></li><li><a href="02-showing-a-page.html#a-file-changed-since-it-was-drawn">2.3 A file changed since it was drawn</a></li></ol></li><li id="nav-03-safety-settings-and-limits"><a href="03-safety-settings-and-limits.html">3 Safety, settings and limits</a><ol><li><a href="03-safety-settings-and-limits.html#safety">3.1 Safety</a></li><li><a href="03-safety-settings-and-limits.html#settings">3.2 Settings</a><ol><li><a href="03-safety-settings-and-limits.html#a-program-that-is-not-installed">3.2.1 A program that is not installed</a></li></ol></li><li><a href="03-safety-settings-and-limits.html#limits">3.3 Limits</a></li></ol></li><li id="nav-04-every-command-and-setting"><a href="04-every-command-and-setting.html">4 Every command and setting</a><ol><li><a href="04-every-command-and-setting.html#every-command">4.1 Every command</a></li><li><a href="04-every-command-and-setting.html#every-setting">4.2 Every setting</a></li></ol></li></ol>
+</nav>
+<main>
+<article>
+<div class="node"><span>Next: <a href="02-showing-a-page.html">Showing a page</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+<h1 id="what-html-view-is">What html-view is</h1>
+<p class="lead">A package that shows an HTML file as it looks, drawn by a browser installed on
+your computer.</p>
+<p>Tuatara opens an HTML file as text. This package has the same file drawn and
+shows the result as pages, in the view Tuatara shows a PDF in. The browser runs
+in the background, shut in by Tuatara's sandbox. It has no network and runs no
+script.</p>
+<h2 id="the-programs-that-draw"><span class="num">1.1</span> The programs that draw</h2>
+<p>Three families of programs are looked for, and the first one found draws the
+page, in this order:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>Family</th><th>How the page is laid out</th><th>Text in the pages</th></tr>
+</thead>
+<tbody>
+<tr><td>Firefox</td><td>as in a window, 900 pixels wide</td><td>none: a picture</td></tr>
+<tr><td>Chromium</td><td>as when printed on paper</td><td>can be searched and copied</td></tr>
+<tr><td>WeasyPrint</td><td>by its styles for a screen, on paper</td><td>can be searched and copied</td></tr>
+</tbody></table></div>
+<p>WeasyPrint is no browser. It draws newer styling wrongly or not at all, so take
+what it shows as a sketch of the page.</p>
+<p>A fourth, Ladybird, is used only when the setting names it (chapter 3). It lays
+a page out as in a window and gives a picture. It is alpha software: its makers
+promise nothing about its security yet.</p>
+<h2 id="what-this-manual-covers"><span class="num">1.2</span> What this manual covers</h2>
+<ul>
+<li>Chapter 2 shows a page, and the files beside it.</li>
+<li>Chapter 3 says what the browser can reach, and lists the settings and limits.</li>
+<li>Chapter 4 lists every command and setting.</li>
+</ul>
+<div class="node end"><span>Next: <a href="02-showing-a-page.html">Showing a page</a></span><span>Up: <a href="index.html">Contents</a></span></div>
+</article>
+</main>
+</div>
+</body>
+</html>
