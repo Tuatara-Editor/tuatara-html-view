@@ -24,6 +24,7 @@ One of the Tuatara project's packages, not part of the editor.
 | System | Command |
 |---|---|
 | Fedora | `sudo dnf install firefox bubblewrap` |
+| openSUSE | `sudo zypper install MozillaFirefox bubblewrap` |
 | Debian | `sudo apt install firefox-esr bubblewrap` |
 | Ubuntu | `sudo apt install weasyprint bubblewrap` |
 | Arch, Omarchy | `sudo pacman -S firefox bubblewrap` |
